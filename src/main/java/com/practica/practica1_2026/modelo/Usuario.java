@@ -10,10 +10,8 @@ import java.util.Date;
  * @author ludwi
  */
 
-public class Usuario {
-    private int idUsuario;
-    private String nombre;
-    private String apellido;
+public class Usuario extends Persona {
+
     private String usuario;
     private String contrasena;
     private Rol rol;
@@ -24,28 +22,20 @@ public class Usuario {
     public Usuario() {}
 
     public Usuario(int idUsuario, String nombre, String apellido, String usuario, Rol rol, Sucursal sucursal) {
-        this.idUsuario = idUsuario;
-        this.nombre = nombre;
-        this.apellido = apellido;
+        super(idUsuario, nombre, apellido);
         this.usuario = usuario;
         this.rol = rol;
         this.sucursal = sucursal;
         this.activo = true;
     }
 
-    public String getNombreCompleto() {
-        return nombre + " " + apellido;
+    @Override
+    public String getDescripcion() {
+        return "Usuario: " + usuario + " | Rol: " + (rol != null ? rol.getNombre() : "Sin rol");
     }
-    
-    
-    public int getIdUsuario() { return idUsuario; }
-    public void setIdUsuario(int idUsuario) { this.idUsuario = idUsuario; }
 
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-
-    public String getApellido() { return apellido; }
-    public void setApellido(String apellido) { this.apellido = apellido; }
+    public int getIdUsuario() { return id; }
+    public void setIdUsuario(int idUsuario) { this.id = idUsuario; }
 
     public String getUsuario() { return usuario; }
     public void setUsuario(String usuario) { this.usuario = usuario; }

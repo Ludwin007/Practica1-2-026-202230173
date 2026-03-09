@@ -8,26 +8,20 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- *
  * @author ludwi
  */
 
 public class ConexionDB {
 
-    public static Connection getConnection() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-private Connection conn;
-private String url = "jdbc:mysql://localhost:3306/pizza_express";
-private String usuario = "Gerard";
-private String password = "12345";
+    private String url = "jdbc:mariadb://localhost:3306/pizza_express";
+    private String usuario = "Gerard";
+    private String password = "12345";
 
-public Connection conectar() {
+    public Connection conectar() {
         try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-  
-            conn = DriverManager.getConnection(url, usuario, password);
-            System.out.println("Conexión exitosa");
+            Class.forName("org.mariadb.jdbc.Driver");
+            Connection conn = DriverManager.getConnection(url, usuario, password);
+            System.out.println("Conexion exitosa");
             return conn;
         } catch (SQLException e) {
             System.err.println("Error al conectar: " + e.getMessage());
@@ -38,15 +32,18 @@ public Connection conectar() {
         }
     }
 
+    public static Connection obtenerConexion() {
+        return new ConexionDB().conectar();
+    }
+
     public void desconectar(Connection c) {
         if (c != null) {
             try {
                 c.close();
-                System.out.println("Conexión cerrada");
+                System.out.println("Conexion cerrada");
             } catch (SQLException e) {
-                System.err.println("Error al cerrar conexión: " + e.getMessage());
+                System.err.println("Error al cerrar conexion: " + e.getMessage());
             }
         }
     }
-
 }
