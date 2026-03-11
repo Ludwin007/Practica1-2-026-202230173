@@ -85,7 +85,7 @@ public class PantallaJuego extends JFrame {
         lblTiempoPartida = new JLabel(formatearTiempo(segundosRestantesPartida));
         lblTiempoPartida.setFont(Estilos.FUENTE_PUNTAJE);
         lblTiempoPartida.setForeground(Estilos.TEXTO_CLARO);
-        panelTimer.add(new JLabel("⏰ ") {{
+        panelTimer.add(new JLabel("TIEMPO") {{
             setFont(new Font("Arial", Font.PLAIN, 24));
             setForeground(Estilos.TEXTO_CLARO);
         }});
@@ -106,7 +106,7 @@ public class PantallaJuego extends JFrame {
         panelContenedor.setBackground(Estilos.FONDO_OSCURO);
         panelContenedor.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
 
-        JLabel lblTituloPedidos = new JLabel("📋 Pedidos Activos");
+        JLabel lblTituloPedidos = new JLabel("Pedidos Activos");
         lblTituloPedidos.setFont(Estilos.FUENTE_SUBTITULO);
         lblTituloPedidos.setForeground(Estilos.TEXTO_CLARO);
         lblTituloPedidos.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));

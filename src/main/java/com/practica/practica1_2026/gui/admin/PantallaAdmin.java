@@ -71,19 +71,19 @@ public class PantallaAdmin extends JFrame {
         panelOpciones.setBackground(Estilos.FONDO_OSCURO);
         panelOpciones.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
 
-        panelOpciones.add(crearTarjeta("🍕", "Gestionar Productos",
+        panelOpciones.add(crearTarjeta("GE","Gestionar Productos",
             "Crear, editar y desactivar items del menu",
             Estilos.ROJO_PIZZA, e -> abrirGestionProductos()));
 
-        panelOpciones.add(crearTarjeta("📊", "Estadisticas",
+        panelOpciones.add(crearTarjeta("EST", "Estadisticas",
             "Ver estadisticas de partidas de la sucursal",
             Estilos.AZUL_INFO, e -> abrirEstadisticas()));
 
-        panelOpciones.add(crearTarjeta("🏆", "Ranking",
+        panelOpciones.add(crearTarjeta("RANK", "Ranking",
             "Ver el ranking de jugadores de la sucursal",
             new Color(180, 130, 20), e -> abrirRanking()));
 
-        panelOpciones.add(crearTarjeta("📁", "Exportar CSV",
+        panelOpciones.add(crearTarjeta("EXP", "Exportar CSV",
             "Exportar reportes de estadisticas a archivo",
             Estilos.VERDE_OK, e -> exportarCSV()));
 

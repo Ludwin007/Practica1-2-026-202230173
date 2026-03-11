@@ -37,7 +37,7 @@ public class PantallaRankingJugador extends JDialog {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("🏆 Ranking de la Sucursal", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Ranking de la Sucursal", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_TITULO);
         lblTitulo.setForeground(Estilos.AMARILLO_QUESO);
         lblTitulo.setBorder(BorderFactory.createEmptyBorder(15, 0, 10, 0));
@@ -52,7 +52,7 @@ public class PantallaRankingJugador extends JDialog {
         List<Object[]> ranking = partidaDAO.obtenerRankingSucursal(jugador.getSucursal().getIdSucursal());
         int pos = 1;
         for (Object[] fila : ranking) {
-            String medalla = pos == 1 ? "🥇" : pos == 2 ? "🥈" : pos == 3 ? "🥉" : String.valueOf(pos);
+            String medalla = pos == 1 ? "#1" : pos == 2 ? "#2" : pos == 3 ? "#3" : String.valueOf(pos);
             modelo.addRow(new Object[]{medalla, fila[0], fila[1], fila[2]});
             pos++;
         }

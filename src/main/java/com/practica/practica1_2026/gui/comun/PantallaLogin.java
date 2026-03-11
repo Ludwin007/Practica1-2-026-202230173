@@ -49,25 +49,15 @@ public class PantallaLogin extends JFrame {
         panelTitulo.setLayout(new BoxLayout(panelTitulo, BoxLayout.Y_AXIS));
         panelTitulo.setBorder(BorderFactory.createEmptyBorder(25, 20, 25, 20));
 
-        JLabel lblLogo = new JLabel("🍕", SwingConstants.CENTER);
-        lblLogo.setFont(new Font("Arial", Font.PLAIN, 56));
-        lblLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel lblTitulo = new JLabel("Pizza Express Tycoon", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_TITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel lblSubtitulo = new JLabel("IPC2 - Primer Semestre 2026", SwingConstants.CENTER);
-        lblSubtitulo.setFont(Estilos.FUENTE_PEQUENA);
-        lblSubtitulo.setForeground(Estilos.AMARILLO_QUESO);
-        lblSubtitulo.setAlignmentX(Component.CENTER_ALIGNMENT);
-
-        panelTitulo.add(lblLogo);
         panelTitulo.add(Box.createRigidArea(new Dimension(0, 8)));
         panelTitulo.add(lblTitulo);
         panelTitulo.add(Box.createRigidArea(new Dimension(0, 4)));
-        panelTitulo.add(lblSubtitulo);
 
         JPanel panelFormulario = new JPanel();
         panelFormulario.setBackground(Estilos.FONDO_PANEL);
@@ -162,7 +152,7 @@ public class PantallaLogin extends JFrame {
                 try {
                     Usuario u = get();
                     if (u == null) {
-                        lblMensaje.setText("Usuario o contrasena incorrectos.");
+                        lblMensaje.setText("Usuario o contraseña incorrectos.");
                         btnLogin.setEnabled(true);
                         btnLogin.setText("Entrar al juego");
                         txtContrasena.setText("");
@@ -184,7 +174,7 @@ public class PantallaLogin extends JFrame {
                             JOptionPane.showMessageDialog(null, "Rol no reconocido: " + rol);
                     }
                 } catch (Exception ex) {
-                    lblMensaje.setText("Error de conexion a la base de datos.");
+                    lblMensaje.setText("Error al intentar conectar a la base de datos.");
                     btnLogin.setEnabled(true);
                     btnLogin.setText("Entrar al juego");
                 }

@@ -33,7 +33,7 @@ public class PantallaSuperAdmin extends JFrame {
         barraSup.setBackground(new Color(50, 20, 80));
         barraSup.setBorder(BorderFactory.createEmptyBorder(12, 20, 12, 20));
 
-        JLabel lblTitulo = new JLabel("⚙ Panel Super Administrador");
+        JLabel lblTitulo = new JLabel("Panel Super Administrador");
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Color.WHITE);
 
@@ -61,22 +61,22 @@ public class PantallaSuperAdmin extends JFrame {
         panelGrid.setBackground(Estilos.FONDO_OSCURO);
         panelGrid.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        panelGrid.add(crearTarjeta("🏪", "Sucursales", "Crear y modificar sucursales", new Color(80, 30, 120),
+        panelGrid.add(crearTarjeta("SUC", "Sucursales", "Crear y modificar sucursales", new Color(80, 30, 120),
             e -> new PantallaSucursales(superAdmin).setVisible(true)));
 
-        panelGrid.add(crearTarjeta("👤", "Usuarios", "Registrar y asignar usuarios", new Color(30, 60, 130),
+        panelGrid.add(crearTarjeta("", "Usuarios", "Registrar y asignar usuarios", new Color(30, 60, 130),
             e -> new PantallaUsuarios(superAdmin).setVisible(true)));
 
-        panelGrid.add(crearTarjeta("⚙", "Configuracion", "Ajustar parametros del juego", new Color(100, 60, 0),
+        panelGrid.add(crearTarjeta("CONFIG", "Configuracion", "Ajustar parametros del juego", new Color(100, 60, 0),
             e -> new PantallaConfiguracion(superAdmin).setVisible(true)));
 
-        panelGrid.add(crearTarjeta("📊", "Estadisticas Globales", "Ver stats de todas las sucursales", new Color(20, 80, 60),
+        panelGrid.add(crearTarjeta("EST", "Estadisticas Globales", "Ver stats de todas las sucursales", new Color(20, 80, 60),
             e -> new PantallaEstadisticasGlobal(superAdmin).setVisible(true)));
 
-        panelGrid.add(crearTarjeta("🏆", "Ranking Global", "Ver el ranking general de todos los jugadores", new Color(100, 80, 0),
+        panelGrid.add(crearTarjeta("#1", "Ranking Global", "Ver el ranking general de todos los jugadores", new Color(100, 80, 0),
             e -> new PantallaRankingGlobal(superAdmin).setVisible(true)));
 
-        panelGrid.add(crearTarjeta("📁", "Exportar CSV Global", "Exportar estadisticas globales", new Color(30, 80, 30),
+        panelGrid.add(crearTarjeta("", "Exportar CSV Global", "Exportar estadisticas globales", new Color(30, 80, 30),
             e -> new PantallaEstadisticasGlobal(superAdmin, true).setVisible(true)));
 
         add(barraSup, BorderLayout.NORTH);

@@ -34,7 +34,7 @@ public class PantallaRankingGlobal extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("🏆 Ranking Global - Todos los Jugadores", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Ranking Global - Todos los Jugadores", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.AMARILLO_QUESO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -49,7 +49,7 @@ public class PantallaRankingGlobal extends JFrame {
         List<Object[]> ranking = partidaDAO.obtenerRankingGlobal();
         int pos = 1;
         for (Object[] fila : ranking) {
-            String medalla = pos == 1 ? "🥇" : pos == 2 ? "🥈" : pos == 3 ? "🥉" : String.valueOf(pos);
+            String medalla = pos == 1 ? "#1" : pos == 2 ? "#2" : pos == 3 ? "#3" : String.valueOf(pos);
             modelo.addRow(new Object[]{medalla, fila[0], fila[1], fila[2], fila[3]});
             pos++;
         }

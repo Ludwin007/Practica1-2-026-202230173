@@ -59,7 +59,7 @@ public class PedidoCard extends JPanel {
         JPanel panelTiempo = new JPanel(new BorderLayout(5, 2));
         panelTiempo.setBackground(Estilos.FONDO_CARD);
 
-        lblTiempo = new JLabel("⏱ " + pedido.getTiempoRestante() + "s");
+        lblTiempo = new JLabel("⏱" + pedido.getTiempoRestante() + "s");
         lblTiempo.setFont(Estilos.FUENTE_PEQUENA);
         lblTiempo.setForeground(Estilos.TEXTO_GRIS);
 
@@ -75,7 +75,7 @@ public class PedidoCard extends JPanel {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
         panelBotones.setBackground(Estilos.FONDO_CARD);
 
-        btnCancelar = new JButton("❌ Cancelar");
+        btnCancelar = new JButton("X Cancelar");
         btnCancelar.setBackground(new Color(100, 40, 40));
         btnCancelar.setForeground(Color.WHITE);
         btnCancelar.setFont(Estilos.FUENTE_PEQUENA);
@@ -131,10 +131,10 @@ public class PedidoCard extends JPanel {
         String siguiente = pedido.getSiguienteEstado();
         if (siguiente == null) return "Entregado";
         switch (siguiente) {
-            case Pedido.PREPARANDO: return "▶ Preparar";
-            case Pedido.EN_HORNO: return "🔥 Al horno";
-            case Pedido.LISTA: return "✔ Entregar";
-            default: return "▶ Avanzar";
+            case Pedido.PREPARANDO: return "Preparar";
+            case Pedido.EN_HORNO: return "Al horno";
+            case Pedido.LISTA: return "Entregar";
+            default: return "Avanzar";
         }
     }
 

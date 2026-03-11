@@ -47,7 +47,7 @@ public class PantallaInicio extends JFrame {
         barraTop.setBackground(Estilos.ROJO_PIZZA);
         barraTop.setBorder(BorderFactory.createEmptyBorder(12, 20, 12, 20));
 
-        JLabel lblBienvenida = new JLabel("Bienvenido, " + jugador.getNombreCompleto() + " 👋");
+        JLabel lblBienvenida = new JLabel("Bienvenido, " + jugador.getNombreCompleto() + " holis");
         lblBienvenida.setFont(Estilos.FUENTE_SUBTITULO);
         lblBienvenida.setForeground(Color.WHITE);
 
@@ -84,7 +84,7 @@ public class PantallaInicio extends JFrame {
         gbc.insets = new Insets(15, 20, 15, 20);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        JLabel lblEmoji = new JLabel("🍕", SwingConstants.CENTER);
+        JLabel lblEmoji = new JLabel("PIZZA", SwingConstants.CENTER);
         lblEmoji.setFont(new Font("Arial", Font.PLAIN, 72));
         gbc.gridy = 0;
         panelCentral.add(lblEmoji, gbc);
@@ -101,7 +101,7 @@ public class PantallaInicio extends JFrame {
         gbc.gridy = 2;
         panelCentral.add(lblDesc, gbc);
 
-        JButton btnIniciar = new JButton("  ▶  INICIAR PARTIDA  ");
+        JButton btnIniciar = new JButton("INICIAR PARTIDA");
         btnIniciar.setBackground(Estilos.VERDE_OK);
         btnIniciar.setForeground(Color.WHITE);
         btnIniciar.setFont(new Font("Arial", Font.BOLD, 18));
@@ -119,7 +119,7 @@ public class PantallaInicio extends JFrame {
         gbc.insets = new Insets(20, 80, 10, 80);
         panelCentral.add(btnIniciar, gbc);
 
-        JButton btnRanking = new JButton("🏆  Ver Ranking");
+        JButton btnRanking = new JButton("Ver Ranking");
         btnRanking.setBackground(Estilos.FONDO_PANEL);
         btnRanking.setForeground(Estilos.AMARILLO_QUESO);
         btnRanking.setFont(Estilos.FUENTE_NORMAL);

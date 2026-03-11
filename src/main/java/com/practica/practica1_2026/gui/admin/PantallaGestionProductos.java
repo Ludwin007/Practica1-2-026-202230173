@@ -38,7 +38,7 @@ public class PantallaGestionProductos extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout(10, 10));
 
-        JLabel lblTitulo = new JLabel("🍕 Gestión de Productos del Menú", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Gestión de Productos del Menú", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -69,11 +69,11 @@ public class PantallaGestionProductos extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnAgregar = crearBoton("+ Agregar", Estilos.VERDE_OK);
-        JButton btnEditar = crearBoton("✎ Editar", Estilos.AZUL_INFO);
-        JButton btnDesactivar = crearBoton("✗ Desactivar", new Color(130, 50, 50));
-        JButton btnActivar = crearBoton("✓ Activar", new Color(50, 100, 50));
-        JButton btnCerrar = crearBoton("← Volver", Estilos.FONDO_PANEL);
+        JButton btnAgregar = crearBoton("Agregar", Estilos.VERDE_OK);
+        JButton btnEditar = crearBoton("Editar", Estilos.AZUL_INFO);
+        JButton btnDesactivar = crearBoton("Desactivar", new Color(130, 50, 50));
+        JButton btnActivar = crearBoton("Activar", new Color(50, 100, 50));
+        JButton btnCerrar = crearBoton("Volver", Estilos.FONDO_PANEL);
 
         panelBotones.add(btnAgregar);
         panelBotones.add(btnEditar);

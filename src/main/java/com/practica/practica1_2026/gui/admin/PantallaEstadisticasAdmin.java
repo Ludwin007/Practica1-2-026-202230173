@@ -48,7 +48,7 @@ public class PantallaEstadisticasAdmin extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("📊 Estadísticas de Partidas", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Estadísticas de Partidas", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -78,14 +78,14 @@ public class PantallaEstadisticasAdmin extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnExportar = new JButton("📁 Exportar CSV");
+        JButton btnExportar = new JButton("Exportar CSV");
         btnExportar.setBackground(Estilos.VERDE_OK);
         btnExportar.setForeground(Color.WHITE);
         btnExportar.setFocusPainted(false);
         btnExportar.setBorderPainted(false);
         btnExportar.addActionListener(e -> exportar());
 
-        JButton btnCerrar = new JButton("← Cerrar");
+        JButton btnCerrar = new JButton("Cerrar");
         btnCerrar.setBackground(Estilos.FONDO_PANEL);
         btnCerrar.setForeground(Estilos.TEXTO_CLARO);
         btnCerrar.setFocusPainted(false);

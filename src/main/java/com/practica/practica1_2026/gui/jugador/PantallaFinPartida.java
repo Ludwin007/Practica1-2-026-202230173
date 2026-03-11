@@ -108,7 +108,7 @@ public class PantallaFinPartida extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 15));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnJugarOtraVez = new JButton("▶ Jugar de nuevo");
+        JButton btnJugarOtraVez = new JButton("Jugar de nuevo");
         btnJugarOtraVez.setBackground(Estilos.VERDE_OK);
         btnJugarOtraVez.setForeground(Color.WHITE);
         btnJugarOtraVez.setFont(Estilos.FUENTE_NORMAL);
@@ -163,9 +163,9 @@ public class PantallaFinPartida extends JFrame {
 
     private String getMedalla() {
         int puntaje = partida.getPuntajeFinal();
-        if (puntaje >= 800) return "🥇";
-        if (puntaje >= 400) return "🥈";
-        if (puntaje >= 100) return "🥉";
-        return "😅";
+        if (puntaje >= 800) return "#1";
+        if (puntaje >= 400) return "#2";
+        if (puntaje >= 100) return "#3";
+        return ":3";
     }
 }

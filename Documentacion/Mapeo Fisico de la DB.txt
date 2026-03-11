@@ -1,0 +1,185 @@
+CREATE DATABASE pizza_express;
+USE pizza_express;
+
+-- Creacion de Tablas
+
+CREATE TABLE roles (
+    id_rol INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(50) NOT NULL UNIQUE,
+    descripcion VARCHAR(200)
+);
+
+
+CREATE TABLE sucursales (
+    id_sucursal INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    direccion VARCHAR(200),
+    activa BOOLEAN DEFAULT TRUE,
+    fecha_creacion DATETIME DEFAULT NOW()
+);
+
+
+CREATE TABLE usuarios (
+    id_usuario INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    usuario VARCHAR(50) NOT NULL UNIQUE,
+    contrasena VARCHAR(255) NOT NULL,
+    id_rol INT NOT NULL,
+    id_sucursal INT,
+    activo BOOLEAN DEFAULT TRUE,
+    fecha_registro DATETIME DEFAULT NOW(),
+    FOREIGN KEY (id_rol) REFERENCES roles(id_rol),
+    FOREIGN KEY (id_sucursal) REFERENCES sucursales(id_sucursal)
+);
+
+
+CREATE TABLE productos (
+    id_producto INT PRIMARY KEY AUTO_INCREMENT,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion VARCHAR(300),
+    precio DECIMAL(10,2) DEFAULT 0.00,
+    id_sucursal INT NOT NULL,
+    activo BOOLEAN DEFAULT TRUE,
+    fecha_creacion DATETIME DEFAULT NOW(),
+    FOREIGN KEY (id_sucursal) REFERENCES sucursales(id_sucursal)
+);
+
+
+CREATE TABLE configuracion_juego (
+    id_config INT PRIMARY KEY AUTO_INCREMENT,
+    clave VARCHAR(100) NOT NULL UNIQUE,
+    valor VARCHAR(200) NOT NULL,
+    descripcion VARCHAR(300)
+);
+
+
+CREATE TABLE partidas (
+    id_partida INT PRIMARY KEY AUTO_INCREMENT,
+    id_usuario INT NOT NULL,
+    id_sucursal INT NOT NULL,
+    nivel_maximo_alcanzado INT DEFAULT 1,
+    puntaje_final INT DEFAULT 0,
+    pedidos_completados INT DEFAULT 0,
+    pedidos_cancelados INT DEFAULT 0,
+    pedidos_no_entregados INT DEFAULT 0,
+    fecha_inicio DATETIME DEFAULT NOW(),
+    fecha_fin DATETIME,
+    estado VARCHAR(20) DEFAULT 'EN_CURSO',
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+    FOREIGN KEY (id_sucursal) REFERENCES sucursales(id_sucursal)
+);
+
+
+CREATE TABLE pedidos (
+    id_pedido INT PRIMARY KEY AUTO_INCREMENT,
+    id_partida INT NOT NULL,
+    id_producto INT NOT NULL,
+    estado VARCHAR(20) DEFAULT 'RECIBIDA',
+    tiempo_limite INT NOT NULL,
+    tiempo_inicio DATETIME DEFAULT NOW(),
+    tiempo_entrega DATETIME,
+    nivel_generado INT DEFAULT 1,
+    puntos_obtenidos INT DEFAULT 0,
+    FOREIGN KEY (id_partida) REFERENCES partidas(id_partida),
+    FOREIGN KEY (id_producto) REFERENCES productos(id_producto)
+);
+
+
+CREATE TABLE historial_estados (
+    id_historial INT PRIMARY KEY AUTO_INCREMENT,
+    id_pedido INT NOT NULL,
+    estado_anterior VARCHAR(20),
+    estado_nuevo VARCHAR(20) NOT NULL,
+    fecha_cambio DATETIME DEFAULT NOW(),
+    FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido)
+);
+
+
+CREATE TABLE puntajes (
+    id_puntaje INT PRIMARY KEY AUTO_INCREMENT,
+    id_partida INT NOT NULL UNIQUE,
+    id_usuario INT NOT NULL,
+    id_sucursal INT NOT NULL,
+    puntaje INT NOT NULL DEFAULT 0,
+    nivel_alcanzado INT DEFAULT 1,
+    fecha DATETIME DEFAULT NOW(),
+    FOREIGN KEY (id_partida) REFERENCES partidas(id_partida),
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+    FOREIGN KEY (id_sucursal) REFERENCES sucursales(id_sucursal)
+);
+
+
+CREATE TABLE niveles_alcanzados (
+    id_nivel INT PRIMARY KEY AUTO_INCREMENT,
+    id_partida INT NOT NULL,
+    nivel INT NOT NULL,
+    fecha_alcanzado DATETIME DEFAULT NOW(),
+    puntaje_al_alcanzar INT DEFAULT 0,
+    FOREIGN KEY (id_partida) REFERENCES partidas(id_partida)
+);
+
+
+-- Insertacion de datos en las tablas
+
+INSERT INTO roles (nombre, descripcion) VALUES
+('SUPERADMIN', 'Administrador global del sistema con acceso total'),
+('ADMIN_TIENDA', 'Administrador de una sucursal especifica'),
+('JUGADOR', 'Usuario que juega el videojuego');
+
+
+-- Insertar sucursales
+
+INSERT INTO sucursales (nombre, direccion) VALUES
+('Sucursal Central', 'Zona 1, Ciudad de Guatemala'),
+('Sucursal Norte', 'Zona 10, Ciudad de Guatemala');
+
+
+-- Insertando la configuracion general del juego
+
+INSERT INTO configuracion_juego (clave, valor, descripcion) VALUES
+('tiempo_nivel_1', '60', 'Segundos disponibles por pedido en nivel 1'),
+('tiempo_nivel_2', '50', 'Segundos disponibles por pedido en nivel 2'),
+('tiempo_nivel_3', '40', 'Segundos disponibles por pedido en nivel 3'),
+('pedidos_para_nivel_2', '5', 'Pedidos completados necesarios para subir a nivel 2'),
+('pedidos_para_nivel_3', '10', 'Pedidos completados necesarios para subir a nivel 3'),
+('max_pedidos_activos', '5', 'Maximo de pedidos activos al mismo tiempo'),
+('duracion_partida', '120', 'Duracion total de una partida en segundos'),
+('intervalo_pedidos', '10', 'Cada cuantos segundos se genera un nuevo pedido'),
+('puntos_pedido_completado', '100', 'Puntos por completar un pedido correctamente'),
+('puntos_bonus_eficiencia', '50', 'Puntos extra por completar antes del 50% del tiempo'),
+('puntos_pedido_cancelado', '-30', 'Penalizacion por cancelar un pedido'),
+('puntos_no_entregado', '-50', 'Penalizacion por no entregar a tiempo');
+
+
+-- Insertar Usuarios
+
+INSERT INTO usuarios (nombre, apellido, usuario, contrasena, id_rol, id_sucursal) VALUES
+('Super', 'Administrador', 'superadmin', 'admin123', 1, NULL);
+
+INSERT INTO usuarios (nombre, apellido, usuario, contrasena, id_rol, id_sucursal) VALUES
+('Carlos', 'Martinez', 'admin_central', 'admin123', 2, 1);
+
+INSERT INTO usuarios (nombre, apellido, usuario, contrasena, id_rol, id_sucursal) VALUES
+('Juan', 'Perez', 'jugador1', 'jugador123', 3, 1),
+('Maria', 'Lopez', 'jugador2', 'jugador123', 3, 1),
+('Pedro', 'Garcia', 'jugador3', 'jugador123', 3, 2);
+
+
+-- Insertar productos de ejemplo para sucursal 1
+
+INSERT INTO productos (nombre, descripcion, precio, id_sucursal) VALUES
+('Pizza Margherita', 'Pizza clasica con tomate y mozzarella', 75.00, 1),
+('Pizza Pepperoni', 'Pizza con pepperoni y queso extra', 85.00, 1),
+('Pizza Hawaiana', 'Pizza con jamon y pina', 80.00, 1),
+('Pizza BBQ Chicken', 'Pizza con pollo y salsa BBQ', 90.00, 1),
+('Pizza Vegetariana', 'Pizza con verduras frescas', 78.00, 1),
+('Pizza Cuatro Quesos', 'Pizza con cuatro tipos de queso', 95.00, 1);
+
+
+-- Insertar productos para sucursal 2
+
+INSERT INTO productos (nombre, descripcion, precio, id_sucursal) VALUES
+('Pizza Margherita', 'Pizza clasica con tomate y mozzarella', 75.00, 2),
+('Pizza Pepperoni', 'Pizza con pepperoni y queso extra', 85.00, 2),
+('Pizza Especial Norte', 'Pizza exclusiva de esta sucursal', 92.00, 2);

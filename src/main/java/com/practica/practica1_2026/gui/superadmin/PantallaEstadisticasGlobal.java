@@ -43,7 +43,7 @@ public class PantallaEstadisticasGlobal extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("📊 Estadísticas Globales - Todas las Sucursales", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Estadísticas Globales - Todas las Sucursales", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -72,7 +72,7 @@ public class PantallaEstadisticasGlobal extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnExportar = new JButton("📁 Exportar CSV");
+        JButton btnExportar = new JButton("Exportar CSV");
         btnExportar.setBackground(Estilos.VERDE_OK);
         btnExportar.setForeground(Color.WHITE);
         btnExportar.setFocusPainted(false);

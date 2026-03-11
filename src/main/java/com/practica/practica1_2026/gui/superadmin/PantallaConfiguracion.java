@@ -38,7 +38,7 @@ public class PantallaConfiguracion extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("⚙ Parámetros del Juego", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Parámetros del Juego", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -78,8 +78,8 @@ public class PantallaConfiguracion extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnEditar = crearBtn("✎ Modificar valor", Estilos.NARANJA);
-        JButton btnCerrar = crearBtn("← Cerrar", Estilos.FONDO_PANEL);
+        JButton btnEditar = crearBtn("Modificar valor", Estilos.NARANJA);
+        JButton btnCerrar = crearBtn("errar", Estilos.FONDO_PANEL);
 
         panelBotones.add(btnEditar);
         panelBotones.add(btnCerrar);

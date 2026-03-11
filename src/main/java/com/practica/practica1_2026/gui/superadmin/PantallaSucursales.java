@@ -36,7 +36,7 @@ public class PantallaSucursales extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("🏪 Sucursales", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("Sucursales", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -67,9 +67,9 @@ public class PantallaSucursales extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnAgregar = crearBtn("+ Nueva Sucursal", new Color(80, 30, 120));
-        JButton btnEditar = crearBtn("✎ Editar", Estilos.AZUL_INFO);
-        JButton btnCerrar = crearBtn("← Cerrar", Estilos.FONDO_PANEL);
+        JButton btnAgregar = crearBtn("Nueva Sucursal", new Color(80, 30, 120));
+        JButton btnEditar = crearBtn("Editar", Estilos.AZUL_INFO);
+        JButton btnCerrar = crearBtn("Cerrar", Estilos.FONDO_PANEL);
 
         panelBotones.add(btnAgregar);
         panelBotones.add(btnEditar);

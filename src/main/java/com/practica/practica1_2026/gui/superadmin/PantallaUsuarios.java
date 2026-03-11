@@ -41,7 +41,7 @@ public class PantallaUsuarios extends JFrame {
     private void construirUI() {
         setLayout(new BorderLayout());
 
-        JLabel lblTitulo = new JLabel("👤 Usuarios del Sistema", SwingConstants.CENTER);
+        JLabel lblTitulo = new JLabel("👤Usuarios del Sistema", SwingConstants.CENTER);
         lblTitulo.setFont(Estilos.FUENTE_SUBTITULO);
         lblTitulo.setForeground(Estilos.TEXTO_CLARO);
         lblTitulo.setBackground(Estilos.FONDO_PANEL);
@@ -72,9 +72,9 @@ public class PantallaUsuarios extends JFrame {
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
         panelBotones.setBackground(Estilos.FONDO_OSCURO);
 
-        JButton btnNuevo = crearBtn("+ Nuevo Usuario", Estilos.VERDE_OK);
-        JButton btnAsignar = crearBtn("🏪 Asignar Sucursal", Estilos.AZUL_INFO);
-        JButton btnCerrar = crearBtn("← Cerrar", Estilos.FONDO_PANEL);
+        JButton btnNuevo = crearBtn("Nuevo Usuario", Estilos.VERDE_OK);
+        JButton btnAsignar = crearBtn("Asignar Sucursal", Estilos.AZUL_INFO);
+        JButton btnCerrar = crearBtn("Cerrar", Estilos.FONDO_PANEL);
 
         panelBotones.add(btnNuevo);
         panelBotones.add(btnAsignar);
